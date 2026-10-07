@@ -1,66 +1,56 @@
 
 .hero-container {
-
   display: flex; 
   justify-content: space-between; 
   align-items: center; 
   gap: 40px; 
 }
 
-
 .right-column {
   max-width: 400px;
 }
 
-/* 1. The Form Container */
 .search-bar {
-    display: flex; 
-    background-color: #1a1a1a; 
-    border: 1px solid #333;
-    padding: 10px 20px;
-    max-width: 800px;
-   margin: 0 auto;
-   margin-bottom: 40px;
-    
+  display: flex; 
+  background-color: #1a1a1a; 
+  border: 1px solid #333;
+  max-width: 800px;
+  margin: 0 auto;
+  margin-bottom: 40px;
+  padding: 10px 20px;
 }
 
-/* 2. The Text Input */
 .search-bar input {
-    flex-grow: 1;
-    background-color: transparent; 
-    border: none; 
-    color: white; 
-    font-size: 16px;
+  flex-grow: 1;
+  background-color: transparent; 
+  border: none; 
+  color: white; 
+  font-size: 16px;
 }
-
 
 .search-bar input:focus {
-    outline: none;
+  outline: none;
 }
 
-/* 3. The Submit Button */
 .search-bar button {
-    background-color: transparent;
-    color: #a0a0a0;
-    border: 1px solid #333; 
-    padding: 8px 24px;
-    cursor: pointer;
-    letter-spacing: 1px;
+  background-color: transparent;
+  color: #a0a0a0;
+  border: 1px solid #333; 
+  padding: 8px 24px;
+  cursor: pointer;
+  letter-spacing: 1px;
 }
-
 
 .search-bar button:hover {
-    background-color: #333 ;
-    color: white;
+  background-color: #333 ;
+  color: white;
 }
+
 body {
   background-color: black;
   color: white;
 }
-.accent_red {
-  color: red;
 
-}
 .workout-list{
   list-style: none;
   padding: 0;
@@ -68,42 +58,44 @@ body {
 }
 
 .workout-section {
-    display: flex;
-    border-top: 1px solid #333; 
+  display: flex;
+  border-top: 1px solid #333; 
 }
 
 .workout-list {
-    width: 350px; 
-    flex-shrink: 0; 
-    border-right: 1px solid #333;
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  width: 350px; 
+  flex-shrink: 0; 
+  border-right: 1px solid #333;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .workout-display {
-    width: 70%;
+  width: 70%;
 }
 
 .workout-display video {
-    width: 100%;
-    border-radius: 8px;
+  width: 100%;
+  border-radius: 8px;
 }
+
 .workout-list button {
-    width: 100%; 
-    padding: 20px;
-    background-color: transparent;
-    border: none;
-    color: white;
-    text-align: left;
-    cursor: pointer;
-    display: flex; 
-    justify-content: space-between; 
+  width: 100%; 
+  padding: 20px;
+  background-color: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  display: flex; 
+  justify-content: space-between; 
 }
 
 .workout-list button:hover {
   color: red
 }
+
 .workout-list button:focus{
   outline: none;
 }
@@ -111,21 +103,23 @@ body {
 .workout-display iframe {
   width: 100%;
   aspect-ratio: 16/9;
-  
+}
 
-}
 .workout-list li {
-    border-bottom: 1px solid #333;
+  border-bottom: 1px solid #333;
 }
+
 .workout-list li.active {
-    border-left: 4px solid #ff3333;
-    background-color: #1a1a1a; 
+  border-left: 4px solid #ff3333;
+  background-color: #1a1a1a; 
 }
+
 .page-glue {
-    max-width: 1200px;
-    margin: 0 auto; 
-    padding: 0 20px; 
+  max-width: 1200px;
+  margin: 0 auto; 
+  padding: 0 20px; 
 }
+
 .workout-display {
   flex-grow: 1;
   padding-left: 40px;
