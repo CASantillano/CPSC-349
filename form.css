@@ -18,7 +18,7 @@ body {
 }
 
 .Workout-desc {
-  background-color: red;
+  background-color: darkred;
   
   /* Tells the inner box to fill the available space inside the outer box */
   width: 90%;
