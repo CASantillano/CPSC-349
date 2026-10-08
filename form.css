@@ -1,0 +1,57 @@
+body {
+  background-color: black;
+  color: white;
+
+}
+.Current-workout {
+  width: 500px;
+  height: 300px;
+  background-color: black;
+  border: 1px solid #333;
+  
+  /* Padding creates the space between the outer box's edge and the inner box */
+  padding: 20px; 
+  
+  /* Ensures padding doesn't increase the total width/height of the outer box */
+  box-sizing: border-box; 
+  border-radius: 10px;
+}
+
+.Workout-desc {
+  background-color: red;
+  
+  /* Tells the inner box to fill the available space inside the outer box */
+  width: 90%;
+  height: 80%;
+  
+  /* Keeps the inner content from touching the inner box's border */
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+.Exercises {
+  width: 500px;
+    height: 300px;
+  background-color: black;
+  border: 1px solid #333;
+  
+  /* Padding creates the space between the outer box's edge and the inner box */
+  padding: 20px; 
+  
+  /* Ensures padding doesn't increase the total width/height of the outer box */
+  box-sizing: border-box; 
+  border-radius: 10px;
+}
+.Listed-exercises {
+    background-color: grey;
+  
+  /* Tells the inner box to fill the available space inside the outer box */
+  width: 90%;
+  height: 80%;
+  
+  /* Keeps the inner content from touching the inner box's border */
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 10px;
+
+}
