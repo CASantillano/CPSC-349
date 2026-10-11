@@ -10,6 +10,11 @@
     margin-top: 70px;
 }
 
+.left,
+.right{
+    width: 50%;
+}
+
 .options-container{
     display: flex;
     flex-direction: row;
@@ -18,6 +23,8 @@
     width: 45vw;
     margin: 30px;
     padding: 10px;
+    border: 1px solid #28282b;
+    border-radius: 12px;
 }
 
 .generate-btn{
@@ -39,14 +46,17 @@ button.generate-btn{
     color: black;
 }
 
-.equipment {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
+.option{
+  position: relative;
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #262629;
+  cursor: pointer;
 }
 
-.equipment input[type="checkbox"] {
+.option input[type="checkbox"] {
     width: 15px;
     height: 15px;
     cursor: pointer;
