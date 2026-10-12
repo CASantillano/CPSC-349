@@ -4,10 +4,9 @@ background-color: #000000;
     font-family: sans-serif;
     margin: 0;
     padding: 0;
-
 }
 
-h2{
+h2 {
   margin-top: 10px;
   margin-bottom: 8px;
 }
@@ -37,7 +36,7 @@ h2{
   border-radius: 10px;
 }
 
-.stat-card{
+.stat-card {
   display: flex;
   flex-direction: column;
   font-weight: 600;
@@ -45,12 +44,12 @@ h2{
   margin-top: 20px;
 }
 
-.stat-header{
+.stat-header {
   display: flex;
   flex-direction: column;
 }
 
-.stat-value{
+.stat-value {
   font-size: 30px;
   font-weight: bold;
 }
@@ -80,14 +79,58 @@ display: flex;
   color: #888888;
   font-size: 14px;
 }
-.chatbot-textbox {
+.chatbot-container {
   flex: 1 1 0%;
   background-color: #121212; 
   border: 1px solid #333;
   border-radius: 12px;
   padding: 20px;
   min-height: 400px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
+
+.chat-input {
+  background-color: transparent;
+  border: none;
+  width: 95%;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  font-family: sans-serif;
+}
+
+.chat-input::placeholder {
+  color: #888888;
+}
+
+.chatbot-input-container {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.send-btn {
+  align-self: flex-end;
+  background-color: darkred;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background-color: #d00000;
+}
+
 .layout {
   display: flex;
   gap: 24px;
