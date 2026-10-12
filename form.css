@@ -6,27 +6,55 @@ background-color: #000000;
     padding: 0;
 
 }
+
+h2{
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
 .page-glue {
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto; 
-    padding: 40px 20px;
+    padding: 20px 10px;
 }
 .Current-workout {
   background-color: #1a1a1a;
    border: 1px solid #333;
     border-radius: 12px;
-    padding: 24px;
-    min-height: 200px;
+    padding: 16px 24px;
+    min-height: 250px;
 }
 
 .Workout-desc {
-  background-color: red;
+  display: flex;
+  justify-content: space-around;
+  flex-direction: row;
+  background-color: darkred;
   width: 95%;
-  height: 80%;
-  padding: 10px;
+  height: 75%;
+  padding: 14px;
   box-sizing: border-box;
   border-radius: 10px;
 }
+
+.stat-card{
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.stat-header{
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value{
+  font-size: 30px;
+  font-weight: bold;
+}
+
 .exercise-list {
 display: flex;
     flex-direction: column; 
