@@ -1,19 +1,21 @@
-/* */.hero-container {
+/* */
+.hero-container {
   width: 100%;
   max-width: 840px;
   margin: 0 auto;
-  display:flex;
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
-span{
+
+span {
   color: red;
 }
 
 
 .search-bar {
-  display: flex; 
-  background-color: #1a1a1a; 
+  display: flex;
+  background-color: #1a1a1a;
   border: 1px solid #333;
   max-width: 800px;
   margin: 0 auto;
@@ -23,9 +25,9 @@ span{
 
 .search-bar input {
   flex-grow: 1;
-  background-color: transparent; 
-  border: none; 
-  color: white; 
+  background-color: transparent;
+  border: none;
+  color: white;
   font-size: 16px;
 }
 
@@ -36,14 +38,14 @@ span{
 .search-bar button {
   background-color: transparent;
   color: #a0a0a0;
-  border: 1px solid #333; 
+  border: 1px solid #333;
   padding: 8px 24px;
   cursor: pointer;
   letter-spacing: 1px;
 }
 
 .search-bar button:hover {
-  background-color: #333 ;
+  background-color: #333;
   color: white;
 }
 
@@ -55,12 +57,12 @@ body {
 
 .workout-section {
   display: flex;
-  border-top: 1px solid #333; 
+  border-top: 1px solid #333;
 }
 
 .workout-list {
-  width: 350px; 
-  flex-shrink: 0; 
+  width: 350px;
+  flex-shrink: 0;
   border-right: 1px solid #333;
   list-style: none;
   padding: 0;
@@ -78,22 +80,22 @@ body {
 }
 
 .workout-list button {
-  width: 100%; 
+  width: 100%;
   padding: 20px;
   background-color: transparent;
   border: none;
   color: white;
   text-align: left;
   cursor: pointer;
-  display: flex; 
-  justify-content: space-between; 
+  display: flex;
+  justify-content: space-between;
 }
 
 .workout-list button:hover {
   color: red
 }
 
-.workout-list button:focus{
+.workout-list button:focus {
   outline: none;
 }
 
@@ -108,22 +110,23 @@ body {
 
 .workout-list li.active {
   border-left: 4px solid #ff3333;
-  background-color: #1a1a1a; 
+  background-color: #1a1a1a;
 }
 
 .page-glue {
   max-width: 1200px;
-  margin: 0 auto; 
-  padding: 0 20px; 
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 .workout-display {
   flex-grow: 1;
   padding-left: 40px;
 }
+
 .library {
   padding: 10px;
   border: 1px solid #333;
-  width: flex ;
+  width: flex;
   margin-bottom: 0;
 }
