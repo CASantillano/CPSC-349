@@ -1,9 +1,9 @@
 body {
-background-color: #000000;
-    color: #ffffff;
-    font-family: sans-serif;
-    margin: 0;
-    padding: 0;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
 h2 {
@@ -12,17 +12,17 @@ h2 {
 }
 
 .page-glue {
-    max-width: 1300px;
-    margin: 0 auto; 
-    padding: 20px 10px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px 10px;
 }
 
 .Current-workout {
   background-color: #1a1a1a;
-   border: 1px solid #333;
-    border-radius: 12px;
-    padding: 16px 24px;
-    min-height: 250px;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 16px 24px;
+  min-height: 250px;
 }
 
 .Workout-desc {
@@ -81,13 +81,14 @@ h2 {
   color: #888888;
   font-size: 14px;
 }
+
 .chatbot-container {
   flex: 1 1 0%;
   background-color: #121212;
   border: 1px solid #333;
   border-radius: 12px;
   padding: 20px;
-  min-height: 400px; 
+  min-height: 400px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -144,4 +145,25 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.library-btn {
+  background-color: darkred;
+  color: #ffffff;
+  border: 1px solid #a00000;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.library-btn:hover {
+  background-color: #d00000;
+}
+
+.library-btn:active {
+  transform: scale(0.99);
 }
