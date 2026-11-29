@@ -82,7 +82,7 @@ export default function Form({ onBackToPlan }) {
                     <h1>PERFECT YOUR<br /><span>FORM.</span></h1>
                 </div>
                 <div className="right-column">
-                    <p>Search our workout library for a video demonstration.</p>
+                    <p>Search our workout library for a video demonstration {'(By Excercise Name or Specific Muscle'})</p>
                 </div>
             </div>
 

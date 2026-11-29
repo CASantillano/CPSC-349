@@ -1,16 +1,16 @@
-# React + Vite
+# Gym Guide
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Generate a workout with excercises tailored to your equipment and target muscles.
 
-Currently, two official plugins are available:
+## Features:
+- Generates a workout based off of your available equipment and target muscles
+- Provides an estimate of how long in total the workout will take you to complete
+- Provides an estimate of recovery time recommended to take after completing the workout before targeting the same muscles again
+- Has an AI personal trainer, which allows you to ask questions and alter your workout
+- Has a library of excercises with convienient videos to help guide your form
+- Library has search bar which allows you to search for excercises either by name or target muscle.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Fixes In progress:
+- Limit amount of messages visible at a time (maybe a scroll option but definelty dont show the oldest messages still)
+- Expand form library
+- Generate button from dashboard displays the generated workout instead of default 

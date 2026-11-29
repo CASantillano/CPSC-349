@@ -118,7 +118,7 @@ export default function Workout({
 
                 {/**chat */}
                 <div className="chatbot-container">
-                    <h2> Ai Chat bot</h2>
+                    <h2> Ai Personal Trainer</h2>
                     <div className='chat-messages'>
                         {/**display chat bubbles */}
                         {messages.map((msg) => (
