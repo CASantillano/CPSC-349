@@ -1,133 +1,151 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './workout.css';
 
-const exercises = [
-    {   title: "Bench Press",
-        muscleGroup: "Chest",
-        equipment: ["barbell", "bench", "dumbbell"],
-        video: "https://www.youtube.com/embed/SCVCLChPQFY?si=_Kn8TpR_pfZI1YeQ"
-    },
-    {   title: "Shoulder Press",
-        muscleGroup: "Shoulders",
-        equipment: ["dumbbell", "barbell", "cable", "kettlebell", "bench"],
-        video: "https://www.youtube.com/embed/0JfYxMRsUCQ?si=9cl9tYNpnUyFJrKB"
-    },
-    {   title: "Tricep Extension",
-        muscleGroup: "Triceps",
-        equipment: ["cable", "dumbbell"],
-        video: "https://www.youtube.com/embed/LxfT82QtX84?si=zEvUVQQzMy3klyE6"
-    },
-    {   title: "Lat Pulldown",
-        muscleGroup: "Back",
-        equipment: ["cable", "lat"],
-        video: "https://www.youtube.com/embed/AOpi-p0cJkc?si=FVUFA9rDLakY6c1J"
-    },
-    {   title: "Romanian Deadlift",
-        muscleGroup: "Hamstrings",
-        equipment: ["barbell", "dumbbell", "kettlebell"],
-        video: "https://www.youtube.com/embed/7j-2w4-P14I?si=kjPw1GPhfryB7rbO"
-    },
-    {   title: "Goblet Squat",
-        muscleGroup: "Quads",
-        equipment: ["dumbbell", "kettlebell"],
-        video: "https://www.youtube.com/embed/CkFzgR55gho?si=IxwJeu8yeLm0NgqZ"
-    },
-    {
-        title: "Glute Bridge",
-        muscleGroup: "Glutes",
-        equipment: ["barbell", "dumbbell", "kettlebell", "bench", "none"],
-        video: "https://www.youtube.com/embed/OUgsJ8-Vi0E?si=8N3N02BHXPf1-kgv"
-    },
-    {
-        title: "Bicep Curl",
-        muscleGroup: "Biceps",
-        equipment: ["dumbbell", "barbell", "cable", "kettlebell"],
-        video: "https://www.youtube.com/embed/cBSD6mQIPQk?si=00GYcrWvvQinSvls"
-    },
-    {
-        title: "Plank",
-        muscleGroup: "Core",
-        equipment: ["none"],
-        video: "https://www.youtube.com/embed/u6ZelKyUM6g?si=nWqgMVmvVvUA6eJ4"
-    },
-    {
-        title: "Standing Calf Raise",
-        muscleGroup: "Calves",
-        equipment: ["dumbbell", "kettlebell", "barbell", "none"],
-        video: "https://www.youtube.com/embed/wxwY7GXxL4k?si=sIrj58cOkURKNkJT"
-    }
-];
+export default function Workout({
+    generatedWorkout, setGeneratedWorkout,
+    selectedEquipment, selectedMuscles,
+    onOpenLibrary
+ }) {
+    const [chat, setChat] = useState("");
+    const [messages, setMessages] = useState([]);
+    const [isSending, setIsSending] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+    const [estimatedMinutes, setEstimatedMinutes] = useState(60);
+    const [recoveryTime, setRecoveryTime] = useState(24);
+    const messagesEndRef = useRef(null);
 
-export default function Workout({ onBackToPlan }) {
-    // bench press is selected by default
-    const [selectedExercise, setSelectedExercise] = useState(exercises[0]);
-    
-    //search bar
-    const [searchTerm, setSearchTerm] = useState("");
-    const filteredExcercises = exercises.filter((excercise) => {
-        const search = searchTerm.toLowerCase();
-        return (
-            excercise.title.toLowerCase().includes(search) ||
-            excercise.muscleGroup.toLowerCase().includes(search)
-        )
-    });
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({behavior: "smooth"});
+    }, [messages, errorMessage, isSending]);
+
+    async function handleSendMessage() {
+        // if the message is empty or waiting for a reply, return early
+        const chatMessage = chat.trim();
+        if (!chatMessage || isSending) return;
+        setErrorMessage("");
+        setMessages((prev) => [
+            ...prev, {id: Date.now(), sender:'user', text: chatMessage}
+        ]);
+        setChat('');
+        setIsSending(true);
+
+        // send info to ai
+        try{
+            const response = await fetch('http://localhost:3001/api/chat', {    
+                method: 'POST',
+                headers: {
+                'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                message: chatMessage,
+                workout: generatedWorkout,
+                equipment: selectedEquipment,
+                muscles: selectedMuscles
+                })
+        });
+
+        // throw error or extract values from ai response
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || 'Request failed');
+        }
+        // save messages to display
+        if (data.reply) {
+            console.log('Gemini reply:', data.reply);
+            setMessages((prev) => [...prev, {id: Date.now()+1, sender: 'ai', text: data.reply}]);
+        }
+        // updates workout list
+        if (Array.isArray(data.workout)) {
+            setGeneratedWorkout(data.workout);
+        }
+        if (typeof data.estimatedMinutes === 'number') {
+            setEstimatedMinutes(data.estimatedMinutes);
+        }
+        if (typeof data.recoveryTime === 'number') {
+            setRecoveryTime(data.recoveryTime);
+        }
+        } catch (error) {
+            console.error(error);
+            setErrorMessage('Error reaching ai')
+        } finally {
+            setIsSending(false);
+        }
+    }
 
     return (
         <main className="page-glue">
-            <button type="button" className="back-btn" onClick={onBackToPlan}>Back to Excercise List
-            </button>
-            <div className="hero-container">
-                <div className="left-column">
-                    <p className="small-label" style={{ color: 'red' }}>FIND YOUR MOVEMENT</p>
-                    <h1>PERFECT YOUR<br /><span>FORM.</span></h1>
-                </div>
-                <div className="right-column">
-                    <p>Search our workout library for a video demonstration.</p>
-                </div>
-            </div>
+            <h1>Workout Plan</h1>
+            <div className="layout">
+                <div className="workout-feed">
+                    <div className="Current-workout">
+                        {/**widget */}
+                        <h2>Today</h2>
+                        <div className="Workout-desc">
+                            <div className="stat-card">
+                                <div className="stat-header">
+                                    <span className="widget-text">Total Workout</span>
+                                    <span className="widget-text">Time:</span>
+                                </div>
+                                <span className="stat-value">{estimatedMinutes} min.</span>
+                            </div>
+                            <div className="stat-card">
+                                <div className="stat-header">
+                                    <span className="widget-text">Recovery</span>
+                                    <span className="widget-text">Time:</span>
+                                </div>
+                                <span className="stat-value">{recoveryTime} Hours</span>
+                            </div>
+                        </div>
+                    </div>
 
-            <div className="search-bar">
-                <input
-                    type="search"
-                    placeholder="Search here"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                />
-            </div>
+                    {/**excercises */}
+                    <div className="exercise-list">
+                        <h2>Your Exercises</h2>
+                        {generatedWorkout.map((exercise, index) => (
+                            <div className="exercise-card" key={index}>
+                                <div className="exercise-details">
+                                    <h3>{exercise.title}</h3>
+                                    <p>{exercise.sets} sets x {exercise.reps} {exercise.unit === 'seconds' ? 'sec' : 'reps'}</p>
+                                </div>
+                            </div>
+                        ))}
 
-            {/*excercise options*/}
-            <h2 className="library">Exercise Library</h2>
-            <div className="workout-section">
-                <ul className="workout-list">
-                    {filteredExcercises.map((exercise) => (
-                                    <li
-                                        key={exercise.title}
-                                        className={
-                                            selectedExercise.title === exercise.title ? 'active' : ''
-                                        }
-                                    >
-                                        <button
-                                            type="button"
-                                            onClick={() => setSelectedExercise(exercise)}
-                                        >
-                                            {exercise.title}
-                                        </button>
-                                    </li>
-                                ))}
-                </ul>
-                
-                {/*Video player*/}
-                <div className="workout-display">
-                    <h2>{selectedExercise.title}</h2>
-                    <iframe
-                        id="base-play"
-                        src={selectedExercise.video}
-                        title="YouTube video player"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                    ></iframe>
+                        <button type="button" className="library-btn" onClick={onOpenLibrary}>
+                            View Proper Form
+                        </button>
+                    </div>
+                </div>
+
+                {/**chat */}
+                <div className="chatbot-container">
+                    <h2> Ai Chat bot</h2>
+                    <div className='chat-messages'>
+                        {/**display chat bubbles */}
+                        {messages.map((msg) => (
+                            <div key={msg.id} className={`chat-bubble ${msg.sender === 'user' ? 'user-bubble' : 'ai-bubble'}`}>{msg.text}</div>
+                        ))}
+                        {isSending && (<div className='chat-bubble ai-bubble'>Thinking...</div>)}
+                        {errorMessage && <p className='chat-error'>{errorMessage}</p>}
+                    <div ref={messagesEndRef}/></div>
+
+                    <div className="chatbot-input-container">
+                        <input type="text" placeholder="Type questions or ask for adjustments" className="chat-input" value={chat}
+                            onChange={(e) => setChat(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                    handleSendMessage();
+                                }
+                            }}
+                        />
+                        <button type="button" className="send-btn" aria-label="Send message" onClick={handleSendMessage}>
+                            <svg viewBox="0 0 24 24" width="22px" height="22px" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff">
+                                <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
+                                <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round" stroke="#CCCCCC" strokeWidth="0.048">
+                                </g><g id="SVGRepo_iconCarrier">
+                                    <path d="M12 5V19M12 5L6 11M12 5L18 11" stroke="#000000" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    </path> </g></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </main>
