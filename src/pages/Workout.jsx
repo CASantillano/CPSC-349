@@ -4,14 +4,14 @@ import './workout.css';
 export default function Workout({
     generatedWorkout, setGeneratedWorkout,
     selectedEquipment, selectedMuscles,
+    estimatedMinutes, setEstimatedMinutes,
+    recoveryTime, setRecoveryTime,
     onOpenLibrary
  }) {
     const [chat, setChat] = useState("");
     const [messages, setMessages] = useState([]);
     const [isSending, setIsSending] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
-    const [estimatedMinutes, setEstimatedMinutes] = useState(60);
-    const [recoveryTime, setRecoveryTime] = useState(24);
     const messagesEndRef = useRef(null);
 
     useEffect(() => {
