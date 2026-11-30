@@ -13,4 +13,3 @@ Generate a workout with excercises tailored to your equipment and target muscles
 ### Fixes In progress:
 - Limit amount of messages visible at a time (maybe a scroll option but definelty dont show the oldest messages still)
 - Expand form library
-- Generate button from dashboard displays the generated workout instead of default 
