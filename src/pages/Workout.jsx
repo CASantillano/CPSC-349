@@ -6,7 +6,7 @@ export default function Workout({
     selectedEquipment, selectedMuscles,
     estimatedMinutes, setEstimatedMinutes,
     recoveryTime, setRecoveryTime,
-    onOpenLibrary
+    onBackToDashboard, onOpenLibrary
  }) {
     const [chat, setChat] = useState("");
     const [messages, setMessages] = useState([]);
@@ -74,7 +74,10 @@ export default function Workout({
 
     return (
         <main className="page-glue">
-            <h1>Workout Plan</h1>
+            <div className='title'>
+                <h1>Workout Plan</h1>
+                <button type='button' className="back-btn" onClick={onBackToDashboard}>Back to Selections</button>
+            </div>
             <div className="layout">
                 <div className="workout-feed">
                     <div className="Current-workout">

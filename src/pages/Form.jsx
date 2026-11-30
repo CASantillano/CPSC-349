@@ -58,7 +58,7 @@ const exercises = [
     }
 ];
 
-export default function Form({ onBackToPlan }) {
+export default function Form({ onBackToDashboard, onBackToPlan }) {
 
     // bench press is selected by default
     const [selectedExercise, setSelectedExercise] = useState(exercises[0]);
@@ -75,8 +75,10 @@ export default function Form({ onBackToPlan }) {
 
     return (
         <main className="page-glue">
-            <button type="button" className="back-btn" onClick={onBackToPlan}>Back to Excercise List
-            </button>
+            <div className='title'>
+                <button type="button" className="back-btn" onClick={onBackToPlan}>Back to Excercise List</button>
+                <button type='button' className="back-btn" onClick={onBackToDashboard}>Back to Selections</button>
+            </div>
             <div className="hero-container">
                 <div className="left-column">
                     <h1>PERFECT YOUR<br /><span>FORM.</span></h1>

@@ -76,8 +76,10 @@ export default function App() {
                                               setEstimatedMinutes={setEstimatedMinutes}
                                               recoveryTime={recoveryTime}
                                               setRecoveryTime={setRecoveryTime}
+                                              onBackToDashboard={() => setCurrentPage('dashboard')}
                                               onOpenLibrary={() => setCurrentPage('library')}/>)}
-      {currentPage === 'library' && (<Form  onBackToPlan={() => setCurrentPage('planner')}/>)}
+      {currentPage === 'library' && (<Form  onBackToDashboard={() => setCurrentPage('dashboard')}
+                                            onBackToPlan={() => setCurrentPage('planner')}/>)}
     </div>
   );
 }

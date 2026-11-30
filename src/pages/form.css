@@ -12,6 +12,10 @@ span {
   color: red;
 }
 
+.title {
+  display: flex;
+  justify-content: space-between;
+}
 
 .search-bar {
   display: flex;
